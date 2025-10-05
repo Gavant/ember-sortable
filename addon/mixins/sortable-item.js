@@ -626,7 +626,7 @@ export default Mixin.create({
     @private
   */
   _preventClick(element) {
-    $(element).one(elementClickAction, function(e){ 
+    $(element).one(elementClickAction, function(e){
       e.stopPropagation();
       e.preventDefault();
       e.stopImmediatePropagation();
@@ -713,7 +713,11 @@ function getBorderSpacing(el) {
   el = $(el);
 
   let css = el.css('border-spacing'); // '0px 0px'
-  let [horizontal, vertical] = css.split(' ');
+  let [horizontal, initialVertical] = css.split(' ');
+  // resolves issue caused by recent Firefox/Chrome api changes
+  // @see https://github.com/adopted-ember-addons/ember-sortable/issues/640
+  // @see https://bugzilla.mozilla.org/show_bug.cgi?id=1941066
+  const vertical = initialVertical === undefined ? horizontal : initialVertical;
 
   return {
     horizontal: parseFloat(horizontal),
